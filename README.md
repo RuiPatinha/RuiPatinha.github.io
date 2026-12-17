@@ -1,6 +1,6 @@
 # Rui Patinha · Portfolio
 
-My personal portfolio website. It covers who I am, what I've built and where I'm heading as a junior Java developer.
+My personal portfolio website. It covers who I am, what I've built and where I'm heading as a junior software developer.
 
 **Live site:** https://ruipatinha.github.io
 
@@ -10,7 +10,7 @@ Built from scratch with plain **HTML, CSS and JavaScript**. No frameworks, no bu
 
 ## About me
 
-I'm a junior Java developer and a graduate of the **Code for All_ Software Engineering & AI Bootcamp** in Porto (June to December 2026). I build full-stack web apps with Java, Spring, PostgreSQL and REST APIs, and I test them with JUnit and Mockito.
+I'm a junior software developer and a graduate of the **Code for All_ Software Engineering & AI Bootcamp** in Porto (June to December 2026). I build full-stack web apps with Java, Spring, PostgreSQL and REST APIs, and I test them with JUnit and Mockito.
 
 Before code, I studied Biology and Geology at the Universidade de Aveiro and taught science. That background shapes how I work: with method, curiosity and clear communication.
 
