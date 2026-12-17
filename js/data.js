@@ -7,7 +7,7 @@
  */
 const PROFILE = {
   name: "Rui Patinha",
-  role: "Junior Java developer",
+  role: "Junior software developer",
   tagline: "I turn ideas into full-stack web apps: Java and Spring on the back end, clean REST APIs in between, and tests that prove it all works.",
   location: "Aveiro, Portugal",
 
@@ -33,7 +33,7 @@ const PROFILE = {
   // The "About me" card: short paragraphs, then strengths.
   about: {
     paragraphs: [
-      "I'm a junior Java developer and a graduate of the Code for All_ Software Engineering & AI Bootcamp in Porto, completed in December 2026. I build full-stack web apps with Java, Spring MVC, PostgreSQL and REST APIs, test them with JUnit and Mockito, and I've started adding generative AI to them with Spring AI.",
+      "I'm a junior software developer and a graduate of the Code for All_ Software Engineering & AI Bootcamp in Porto, completed in December 2026. I build full-stack web apps with Java, Spring MVC, PostgreSQL and REST APIs, test them with JUnit and Mockito, and I've started adding generative AI to them with Spring AI.",
       "I came to software from science. I studied Biology and Geology at the Universidade de Aveiro, worked in geophysical fieldwork, and still teach secondary-school science. That path taught me to work through problems with method and to explain complex things simply.",
     ],
     strengths: [
