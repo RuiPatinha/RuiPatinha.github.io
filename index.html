@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rui Patinha · Junior Java developer</title>
+  <meta name="description" content="Portfolio of Rui Patinha, junior Java developer building full-stack web apps with Java, Spring and REST APIs." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css" />
+  <!-- While the intro runs, only the intro is visible -->
+  <style>
+    .intro-on, .intro-on body { background: #070708; overflow: hidden; }
+    .intro-on body > :not(.intro) { visibility: hidden; }
+  </style>
+
+  <!-- Dark by default; light only if the visitor picked it with the toggle.
+       Runs before the page paints, so there's no flash of the wrong colors. -->
+  <script>
+    document.documentElement.dataset.theme =
+      localStorage.getItem("rp-theme") === "light" ? "light" : "dark";
+    // Boot intro: once per visit (never with reduced motion),
+    // or whenever the visitor asks for it with the replay button
+    const replay = sessionStorage.getItem("rp-intro-replay");
+    sessionStorage.removeItem("rp-intro-replay");
+    if (replay || (!sessionStorage.getItem("rp-intro-seen") &&
+        !matchMedia("(prefers-reduced-motion: reduce)").matches)) {
+      document.documentElement.classList.add("intro-on");
+    }
+  </script>
+</head>
+<body data-page="home">
+  <div class="intro" id="intro" role="region" aria-label="Intro">
+    <p class="sr-only" role="status">Intro animation: the site's code is being typed out. Press Escape or use the Skip intro button to go straight to the page.</p>
+    <div class="intro-term" aria-hidden="true">
+      <div class="intro-bar-top">
+        <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+        <span class="intro-title">rui@portfolio: ~/build</span>
+        <span class="intro-file"></span>
+      </div>
+      <div class="intro-code"><div class="intro-cmd">rui@portfolio:~$ build portfolio<i class="intro-caret"></i></div></div>
+      <div class="intro-foot">
+        <span>Building portfolio</span>
+        <span class="intro-bar"><span></span></span>
+        <span class="intro-pct">0%</span>
+      </div>
+    </div>
+    <button class="intro-skip" type="button">Skip intro <kbd>Esc</kbd></button>
+  </div>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <a class="brand" href="index.html" id="brand">RP</a>
+    <nav class="topnav" id="topnav" aria-label="Main">
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="personal.html">Personal projects</a>
+      <a href="code-for-all.html">Code for All_</a>
+      <a href="future.html">What's next</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button class="icon-btn menu-btn" id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="topnav">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-open" d="M4 7h16M4 12h16M4 17h16"/><path class="i-close" d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <button class="icon-btn replay-btn" id="replay-intro" type="button" aria-label="Replay the intro" title="Replay the intro">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="16" rx="2.5"/><path d="M7 10l3 2.5L7 15M12.5 15H17"/></svg>
+      <span class="btn-label">Replay intro</span>
+    </button>
+    <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch to dark theme">
+      <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+  </header>
+
+  <main id="main" class="grid">
+    <!-- 1. Profile -->
+    <section class="card profile" id="top" aria-label="Profile">
+      <div class="avatar" id="avatar"></div>
+      <h1 class="name" id="name"></h1>
+      <p class="role" id="role"></p>
+      <p class="tagline" id="tagline"></p>
+      <ul class="links" id="links"></ul>
+    </section>
+
+    <!-- 2. The Java class (the signature piece) -->
+    <section class="card code" aria-label="About me, written as a Java class">
+      <div class="code-bar">
+        <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+        <span class="file" id="code-file">Developer.java</span>
+      </div>
+      <pre><code id="code"></code></pre>
+    </section>
+
+    <!-- 3. About me -->
+    <section class="card about" id="about" aria-labelledby="about-h">
+      <h2 id="about-h">About me</h2>
+      <div class="about-text" id="about-text"></div>
+      <h3 class="strengths-h">What I bring to a team</h3>
+      <ul class="strengths" id="strengths"></ul>
+    </section>
+
+    <!-- 4. Right now -->
+    <section class="card now" aria-labelledby="now-h">
+      <h2 id="now-h">Right now</h2>
+      <p class="status"><span class="live" aria-hidden="true"></span><span id="status"></span></p>
+      <dl class="now-list" id="now"></dl>
+    </section>
+
+    <!-- 5. Education & experience (newest and most important first) -->
+    <section class="card timeline" id="timeline" aria-labelledby="tl-h">
+      <h2 id="tl-h">Education &amp; experience</h2>
+      <ol id="tl" class="tl"></ol>
+    </section>
+
+    <!-- 6. Tech stack -->
+    <section class="card stack" id="stack" aria-labelledby="stack-h">
+      <h2 id="stack-h">Tech stack</h2>
+      <div id="stack-groups" class="stack-groups"></div>
+    </section>
+
+    <!-- 7. Latest project -->
+    <section class="card latest" id="projects" aria-labelledby="latest-h">
+      <div id="latest"></div>
+    </section>
+
+    <!-- 8. Links to the two project pages -->
+    <nav class="page-links" id="page-links" aria-label="Project pages"></nav>
+
+    <!-- 9. Contact -->
+    <section class="card contact" id="contact" aria-labelledby="contact-h">
+      <h2 id="contact-h">Let's talk</h2>
+      <p>Looking for a developer who's eager to learn and ship? Send me a message.</p>
+      <div class="contact-actions" id="contact-actions"></div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>© <span id="year"></span> <span id="foot-name"></span>. Built by hand with HTML, CSS and JavaScript.</p>
+  </footer>
+
+  <script src="js/intro.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
