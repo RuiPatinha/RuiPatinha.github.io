@@ -137,6 +137,24 @@ const PROFILE = {
       badge: "In progress",
     },
     {
+      id: "megan-guardian",
+      title: "M3GAN Guardian",
+      summary: "A family safety app that helps parents follow their children's locations, routines and journeys, with alerts when something needs attention.",
+      text: "It started as my team's final project at Code for All_. Now I'm taking my own copy further, turning a working demo into an app that could run for real families.",
+      why: "We built the first version as a team of five in three weeks, and I built its safe zones back end. When the bootcamp ended, I didn't want to leave it as a demo: the idea is useful, and the gaps are exactly what I want to learn next. Locations are simulated and the data lives in memory, so there's real work left in storing data safely, adding login and tracking real positions.",
+      points: [
+        "Already working: family dashboard, interactive maps and safe zones, arrival and departure detection, delay alerts and SOS notifications",
+        "Spring Boot REST API with a single-page front end in plain JavaScript and Leaflet maps",
+        "Planned: a PostgreSQL database instead of in-memory data",
+        "Planned: accounts and login with Spring Security, so each family sees only its own children",
+        "Planned: real locations from the phone instead of simulated ones",
+      ],
+      tags: ["Java", "Spring Boot", "REST API", "JavaScript", "Leaflet"],
+      repo: "Megan-Guardian",
+      demo: "",
+      badge: "In progress",
+    },
+    {
       id: "wildfire",
       title: "Wildfire & ecosystem simulation",
       summary: "A JavaFX simulation of wildfire spreading through a 2D world full of animals that depend on each other.",
@@ -197,7 +215,7 @@ const PROFILE = {
       id: "final-project",
       title: "M3GAN Guardian (final project)",
       summary: "A family safety app that helps parents follow their children's locations, routines and journeys, with alerts when something needs attention.",
-      text: "The bootcamp's final project, built by a team of five in 3 weeks: a Spring Boot REST API with a single-page front end in plain JavaScript and interactive maps. I built the safe zones back end: the Zone model, its service and the REST endpoints for managing zones and assigning children to them.",
+      text: "The bootcamp's final project, built by a team of five in 3 weeks: a Spring Boot REST API with a single-page front end in plain JavaScript and interactive maps. I built the safe zones back end: the Zone model, its service and the REST endpoints for managing zones and assigning children to them. I'm now improving my own copy as a personal project.",
       points: [
         "Family dashboard, interactive maps and safe zones",
         "Automatic arrival and departure detection, journey history and delay alerts",
@@ -348,6 +366,11 @@ const PROFILE = {
       {
         title: "Youth football club manager",
         text: "Finish the back end, then build the React and TypeScript front end so coaches, players and parents can use it on their phones.",
+        status: "In progress",
+      },
+      {
+        title: "M3GAN Guardian",
+        text: "Take my team's final project further: a PostgreSQL database, login with Spring Security, and real locations from the phone.",
         status: "In progress",
       },
       {
