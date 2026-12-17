@@ -361,7 +361,8 @@ async function loadMoreRepos() {
 
   const described = [...P.personalProjects, ...P.codeForAllProjects]
     .map((p) => p.repo.toLowerCase()).filter(Boolean);
-  described.push(`${P.github}.github.io`.toLowerCase()); // this website's own repository
+  // Not projects: this website's own repository and the GitHub profile README
+  described.push(`${P.github}.github.io`.toLowerCase(), P.github.toLowerCase());
 
   try {
     const repos = (await getRepos(P.github))
