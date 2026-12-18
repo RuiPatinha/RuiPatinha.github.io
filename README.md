@@ -39,6 +39,7 @@ Before code, I studied Biology and Geology at the Universidade de Aveiro and tau
 - **Typed code card.** The Java class on the home page types itself out.
 - **Works on phones.** Responsive layout with a fold-out menu.
 - **Accessible.** Keyboard navigation, visible focus, a skip link, screen-reader labels, good color contrast, and the "reduce motion" setting is respected.
+- **Visitor statistics.** [Umami](https://umami.is) counts visits and the clicks that matter (CV downloads, project code links, contact links, intro skipped or watched). It uses no cookies, so the site needs no cookie banner, and it only counts visits to the live site, not local testing.
 
 ---
 

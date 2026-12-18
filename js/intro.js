@@ -83,12 +83,16 @@ window.introDone = (function () {
     const t = Math.min(1, (now - start) / DURATION);
     render(Math.floor(total * ease(t)));
     if (t < 1) requestAnimationFrame(frame);
-    else setTimeout(finish, 900); // let "Build complete" sit for a moment
+    else setTimeout(() => finish("watched"), 900); // let "Build complete" sit for a moment
   }
 
-  function finish() {
+  // how: "watched" when it plays to the end, "skipped" on a click or key, nothing if the files failed to load
+  function finish(how) {
     if (finished) return;
     finished = true;
+    if (how === "watched" || how instanceof Event) {
+      window.umami?.track(how === "watched" ? "Intro watched" : "Intro skipped", { at: pct.textContent });
+    }
     if (total) render(total);
     sessionStorage.setItem("rp-intro-seen", "1");
     removeEventListener("keydown", onKey);
@@ -104,7 +108,7 @@ window.introDone = (function () {
   }
 
   function onKey(e) {
-    if (["Escape", "Enter", " "].includes(e.key)) { e.preventDefault(); finish(); }
+    if (["Escape", "Enter", " "].includes(e.key)) { e.preventDefault(); finish(e); }
   }
 
   skipBtn.addEventListener("click", finish);
