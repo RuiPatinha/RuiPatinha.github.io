@@ -15,6 +15,13 @@ function esc(text) {
     .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 }
 
+// Click tracking for the visitor statistics (Umami): data-umami-event attributes.
+// Umami records a click on any element that has them; without Umami they do nothing.
+function track(name, data = {}) {
+  return ` data-umami-event="${esc(name)}"` + Object.entries(data)
+    .map(([key, value]) => ` data-umami-event-${key}="${esc(value)}"`).join("");
+}
+
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 function timeAgo(dateString) {
@@ -103,18 +110,18 @@ function renderProfile() {
   $("#tagline").textContent = P.tagline;
 
   const links = [
-    P.cv && `<a class="primary" href="${esc(P.cv)}" target="_blank" rel="noopener">${ICONS.file}Download CV</a>`,
-    ghUrl && `<a href="${ghUrl}" target="_blank" rel="noopener">${ICONS.github}GitHub</a>`,
-    P.linkedin && `<a href="${esc(P.linkedin)}" target="_blank" rel="noopener">${ICONS.linkedin}LinkedIn</a>`,
-    P.email && `<a href="mailto:${esc(P.email)}">${ICONS.mail}Email</a>`,
+    P.cv && `<a class="primary" href="${esc(P.cv)}" target="_blank" rel="noopener"${track("Download CV")}>${ICONS.file}Download CV</a>`,
+    ghUrl && `<a href="${ghUrl}" target="_blank" rel="noopener"${track("GitHub", { where: "profile" })}>${ICONS.github}GitHub</a>`,
+    P.linkedin && `<a href="${esc(P.linkedin)}" target="_blank" rel="noopener"${track("LinkedIn", { where: "profile" })}>${ICONS.linkedin}LinkedIn</a>`,
+    P.email && `<a href="mailto:${esc(P.email)}"${track("Email", { where: "profile" })}>${ICONS.mail}Email</a>`,
   ].filter(Boolean);
   $("#links").innerHTML = links.map((l) => `<li>${l}</li>`).join("");
 
   // Contact card buttons
   $("#contact-actions").innerHTML = [
-    P.email && `<a class="primary" href="mailto:${esc(P.email)}">Email me</a>`,
-    P.linkedin && `<a href="${esc(P.linkedin)}" target="_blank" rel="noopener">LinkedIn</a>`,
-    ghUrl && `<a href="${ghUrl}" target="_blank" rel="noopener">GitHub</a>`,
+    P.email && `<a class="primary" href="mailto:${esc(P.email)}"${track("Email", { where: "contact" })}>Email me</a>`,
+    P.linkedin && `<a href="${esc(P.linkedin)}" target="_blank" rel="noopener"${track("LinkedIn", { where: "contact" })}>LinkedIn</a>`,
+    ghUrl && `<a href="${ghUrl}" target="_blank" rel="noopener"${track("GitHub", { where: "contact" })}>GitHub</a>`,
   ].filter(Boolean).join("");
 }
 
@@ -279,18 +286,18 @@ function renderLatest() {
       ${p.why ? `<p class="latest-why">${esc(p.why)}</p>` : ""}
       ${renderTags(p.tags)}
       <div class="project-links">
-        <a class="btn primary" href="${file}#${esc(p.id)}">Read more</a>
-        ${codeLink(p) ? `<a class="btn" href="${esc(codeLink(p))}" target="_blank" rel="noopener">${ICONS.github}See the code</a>` : ""}
+        <a class="btn primary" href="${file}#${esc(p.id)}"${track("Read more", { project: p.id })}>Read more</a>
+        ${codeLink(p) ? `<a class="btn" href="${esc(codeLink(p))}" target="_blank" rel="noopener"${track("See the code", { project: p.id })}>${ICONS.github}See the code</a>` : ""}
       </div>`;
   }
 
   $("#page-links").innerHTML = `
-    <a class="card page-link" href="code-for-all.html">
+    <a class="card page-link" href="code-for-all.html"${track("Open page", { page: "Code for All_" })}>
       <span class="count">${P.codeForAllProjects.length} projects</span>
       <b>Code for All_ projects</b>
       <span>What I built at the bootcamp, from Java basics to a full-stack team app.</span>
     </a>
-    <a class="card page-link" href="personal.html">
+    <a class="card page-link" href="personal.html"${track("Open page", { page: "Personal projects" })}>
       <span class="count">${P.personalProjects.length} projects</span>
       <b>Personal projects</b>
       <span>What I build on my own time to learn something new.</span>
@@ -311,14 +318,14 @@ function renderProjectPage(pageKey) {
       ${p.why ? `<div class="why"><h3>Why I built it</h3><p>${esc(p.why)}</p></div>` : ""}
       ${renderTags(p.tags)}
       <details class="details">
-        <summary>Show details</summary>
+        <summary${track("Show details", { project: p.id })}>Show details</summary>
         <p>${esc(p.text)}</p>
         ${p.points.length ? `<ul class="points">${p.points.map((pt) => `<li>${esc(pt)}</li>`).join("")}</ul>` : ""}
       </details>
       ${p.demo || codeLink(p) ? `
         <div class="project-links">
-          ${p.demo ? `<a class="btn primary" href="${esc(p.demo)}" target="_blank" rel="noopener">Live demo</a>` : ""}
-          ${codeLink(p) ? `<a class="btn" href="${esc(codeLink(p))}" target="_blank" rel="noopener">${ICONS.github}See the code</a>` : ""}
+          ${p.demo ? `<a class="btn primary" href="${esc(p.demo)}" target="_blank" rel="noopener"${track("Live demo", { project: p.id })}>Live demo</a>` : ""}
+          ${codeLink(p) ? `<a class="btn" href="${esc(codeLink(p))}" target="_blank" rel="noopener"${track("See the code", { project: p.id })}>${ICONS.github}See the code</a>` : ""}
         </div>` : ""}
     </article>`).join("");
 
@@ -371,7 +378,7 @@ async function loadMoreRepos() {
 
     $("#repos").innerHTML = repos.map((r) => `
       <li>
-        <a class="repo" href="${esc(r.html_url)}" target="_blank" rel="noopener">
+        <a class="repo" href="${esc(r.html_url)}" target="_blank" rel="noopener"${track("GitHub repo", { repo: r.name })}>
           <h4>${esc(r.name.replace(/[-_]/g, " "))}</h4>
           <p>${r.description ? esc(r.description) : "No description yet."}</p>
           <div class="meta">
