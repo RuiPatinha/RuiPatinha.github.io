@@ -34,6 +34,7 @@ Before code, I studied Biology and Geology at the Universidade de Aveiro and tau
 
 - **Terminal intro.** On the first visit, a full-screen terminal types out the site's own source code before the home page fades in. It plays once per visit and can be skipped (Esc or the "Skip intro" button). The **Replay intro** button in the top bar plays it again from any page.
 - **Projects from GitHub.** The Personal projects page reads my public repositories from the GitHub API. Any new repository I create shows up there on its own, with no code changes.
+- **Project previews.** Every project has a picture: one set in `data.js`, or the first picture in the repository's README, or a drawn cover with its technologies. New repositories get theirs automatically.
 - **Black and metallic red design.** Dark by default, with a light "brushed steel" theme. The theme switch spreads out in a circle from the button.
 - **Smooth page transitions** between pages, and click feedback on buttons and cards.
 - **Typed code card.** The Java class on the home page types itself out.

@@ -271,6 +271,68 @@ function renderTags(tags, max = Infinity) {
   }).join("")}${hidden > 0 ? `<li class="more-tags">+${hidden} more</li>` : ""}</ul>`;
 }
 
+/* ── Project previews ─────────────────────────────────────────
+   Every project gets a picture, in this order:
+     1. "image" in data.js
+     2. the first picture in the repository's README on GitHub
+     3. a drawn cover with the project's technologies
+   The cover is always there, underneath: a picture that is missing
+   or fails to load simply leaves it showing.                     */
+
+function previewImg(src, alt = "") {
+  return `<img class="preview-img" src="${esc(src)}" alt="${esc(alt)}" loading="lazy"
+    onload="this.classList.add('loaded')" onerror="this.remove()" />`;
+}
+
+function renderPreview({ name, tags = [], image = "", imageAlt = "", repo = "" }) {
+  const icons = [...new Set(tags.map((t) => TECH_ICONS[t]).filter(Boolean))].slice(0, 3);
+  return `
+    <div class="preview"${!image && repo ? ` data-readme="${esc(repo)}"` : ""}>
+      <div class="preview-cover" aria-hidden="true">
+        <div class="preview-icons">${icons.map((i) => `<img src="${devicon(i)}" alt="" loading="lazy" onerror="this.remove()" />`).join("")}</div>
+        <span class="preview-name">~/${esc(name)}</span>
+      </div>
+      ${image ? previewImg(image, imageAlt) : ""}
+    </div>`;
+}
+
+// The first real picture in a README: skips badges and other SVGs
+function firstPicture(readme, base) {
+  const pictures = /!\[[^\]]*\]\(\s*<?([^\s)>]+)|<img[^>]*?\ssrc=["']([^"']+)["']/gi;
+  for (const [, markdown, html] of readme.matchAll(pictures)) {
+    let url;
+    try { url = new URL(markdown || html, base); } catch { continue; }
+    if (url.protocol !== "https:" || /\.svg$|badge|shields\.io/i.test(url.hostname + url.pathname)) continue;
+    // A link to the file's page on GitHub → the file itself
+    if (url.hostname === "github.com") url.pathname = url.pathname.replace("/blob/", "/raw/");
+    return url.href;
+  }
+  return "";
+}
+
+async function readmePicture(repo) {
+  const key = `readme-picture:${repo}`;
+  const cached = JSON.parse(sessionStorage.getItem(key) || "null");
+  if (cached && Date.now() - cached.at < 10 * 60 * 1000) return cached.src;
+
+  const base = `https://raw.githubusercontent.com/${encodeURIComponent(P.github)}/${encodeURIComponent(repo)}/HEAD/`;
+  const res = await fetch(`${base}README.md`);
+  const src = res.ok ? firstPicture(await res.text(), base) : "";
+  sessionStorage.setItem(key, JSON.stringify({ at: Date.now(), src }));
+  return src;
+}
+
+function loadReadmePreviews(root) {
+  root.querySelectorAll("[data-readme]").forEach(async (box) => {
+    try {
+      const src = await readmePicture(box.dataset.readme);
+      if (src) box.insertAdjacentHTML("beforeend", previewImg(src));
+    } catch {
+      // GitHub unavailable: the drawn cover stays
+    }
+  });
+}
+
 // Home page: the latest project, big, then links to the two project pages
 function renderLatest() {
   const found = findProject(P.latest.id);
@@ -310,6 +372,7 @@ function renderProjectPage(pageKey) {
   const { list } = PAGES[pageKey];
   $("#project-list").innerHTML = list.map((p) => `
     <article class="card project" id="${esc(p.id)}">
+      ${renderPreview({ name: p.repo || p.id, tags: p.tags, image: p.image, imageAlt: p.imageAlt, repo: p.repo })}
       <div class="project-head">
         <h2>${esc(p.title)}</h2>
         ${p.badge ? `<span class="badge">${esc(p.badge)}</span>` : ""}
@@ -328,6 +391,7 @@ function renderProjectPage(pageKey) {
           ${codeLink(p) ? `<a class="btn" href="${esc(codeLink(p))}" target="_blank" rel="noopener"${track("See the code", { project: p.id })}>${ICONS.github}See the code</a>` : ""}
         </div>` : ""}
     </article>`).join("");
+  loadReadmePreviews($("#project-list"));
 
   // Keep the "Show details" label in step with the open/closed state
   document.querySelectorAll(".details").forEach((d) => d.addEventListener("toggle", () => {
@@ -379,6 +443,7 @@ async function loadMoreRepos() {
     $("#repos").innerHTML = repos.map((r) => `
       <li>
         <a class="repo" href="${esc(r.html_url)}" target="_blank" rel="noopener"${track("GitHub repo", { repo: r.name })}>
+          ${renderPreview({ name: r.name, tags: [r.language], repo: r.name })}
           <h4>${esc(r.name.replace(/[-_]/g, " "))}</h4>
           <p>${r.description ? esc(r.description) : "No description yet."}</p>
           <div class="meta">
@@ -387,6 +452,7 @@ async function loadMoreRepos() {
           </div>
         </a>
       </li>`).join("");
+    loadReadmePreviews(section);
     section.hidden = false;
   } catch {
     // GitHub unavailable: the section simply stays hidden

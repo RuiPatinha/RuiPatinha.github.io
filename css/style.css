@@ -487,6 +487,32 @@ ul, ol, dl, dd { margin: 0; padding: 0; list-style: none; }
 .project-list { display: contents; } /* its cards sit straight in the grid */
 /* align-self: start, so opening one card's details doesn't stretch its neighbour */
 .project { grid-column: span 6; align-self: start; display: flex; flex-direction: column; gap: 14px; }
+
+/* Preview picture, on top of a drawn cover (always dark, in both themes) */
+.preview {
+  position: relative; aspect-ratio: 16 / 9; overflow: hidden;
+  border: 1px solid var(--line); border-radius: var(--r-sm);
+}
+.preview-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; background: #fff;
+  opacity: 0; transition: opacity .25s; }
+.preview-img.loaded { opacity: 1; }
+.preview-cover {
+  position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px;
+  padding: 16px; color: #c9ccd2;
+  background:
+    radial-gradient(60% 90% at 85% 0%, #c4141e73, transparent 70%),
+    linear-gradient(#ffffff0a 1px, transparent 1px) 0 0 / 100% 28px,
+    linear-gradient(90deg, #ffffff0a 1px, transparent 1px) 0 0 / 28px 100%,
+    #0d0e11;
+}
+.preview-icons { display: flex; gap: 12px; }
+.preview-icons:empty { display: none; }
+.preview-icons img { width: 56px; height: 56px; padding: 10px; border-radius: var(--r-sm); background: #f4f5f7; }
+.preview-name { max-width: 100%; font: 500 .9rem var(--f-code); overflow-wrap: anywhere; text-align: center; }
+.repo .preview { margin-bottom: 8px; }
+.repo .preview-icons img { width: 44px; height: 44px; padding: 8px; }
+.repo .preview-name { font-size: .78rem; }
+
 .project-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
 .project h2 { font-size: 1.5rem; font-stretch: 108%; letter-spacing: -0.01em; }
 .project-summary { font-size: 1.05rem; font-weight: 500; }

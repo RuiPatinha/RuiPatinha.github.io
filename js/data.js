@@ -113,6 +113,9 @@ const PROFILE = {
    *   tags     technologies
    *   repo     repository name on YOUR GitHub; "" = no code link yet
    *   demo     a live link, if it has one; "" = none
+   *   image    a preview picture, e.g. "img/projects/name.webp" (16:9). Leave it out to use
+   *            the first picture in the repository's README, or a drawn cover if it has none
+   *   imageAlt what the picture shows, for screen readers
    *   badge    a small label, e.g. "Team project" or "In progress"; "" = none
    */
 
@@ -134,6 +137,8 @@ const PROFILE = {
       tags: ["Java", "Spring Boot", "Spring Security", "PostgreSQL", "Testcontainers"],
       repo: "Youth-Football-Club-Management-System",
       demo: "",
+      image: "img/projects/youth-football.webp",
+      imageAlt: "The app's Swagger page, listing the REST endpoints for teams and age groups",
       badge: "In progress",
     },
     {
@@ -152,6 +157,8 @@ const PROFILE = {
       tags: ["Java", "Spring Boot", "REST API", "JavaScript", "Leaflet"],
       repo: "Megan-Guardian",
       demo: "",
+      image: "img/projects/megan-guardian.webp",
+      imageAlt: "Family overview dashboard with an SOS alert, two children and a map of their locations",
       badge: "In progress",
     },
     {
@@ -169,6 +176,8 @@ const PROFILE = {
       tags: ["Java", "JavaFX", "OOP", "Simulation"],
       repo: "2D-ecosystem-wildfire-simulation",
       demo: "",
+      image: "img/projects/wildfire.webp",
+      imageAlt: "Two fires spreading across a green grid, leaving burned cells behind them",
       badge: "",
     },
     {
@@ -225,6 +234,8 @@ const PROFILE = {
       tags: ["Java", "Spring Boot", "REST API", "JavaScript", "Leaflet", "HTML", "CSS", "Git"],
       repo: "Megan-Guardian",
       demo: "",
+      image: "img/projects/megan-guardian.webp",
+      imageAlt: "Family overview dashboard with an SOS alert, two children and a map of their locations",
       badge: "Team · 3 weeks",
     },
     {
