@@ -113,6 +113,7 @@ const PROFILE = {
    *   tags     technologies
    *   repo     repository name on YOUR GitHub; "" = no code link yet
    *   demo     a live link, if it has one; "" = none
+   *   download a file people can download and run on Windows. Leave it out if there is none
    *   image    a preview picture, e.g. "img/projects/name.webp" (16:9). Leave it out to use
    *            the first picture in the repository's README, or a drawn cover if it has none
    *   imageAlt what the picture shows, for screen readers
@@ -164,21 +165,23 @@ const PROFILE = {
     {
       id: "wildfire",
       title: "Wildfire & ecosystem simulation",
-      summary: "A JavaFX simulation of wildfire spreading across a 2D world, pushed by the wind. Animals come next.",
-      text: "Click on the grass to start a fire and watch it move across the grid, burning down in stages and leaving burned ground behind. The fire works today; the next step is a living ecosystem that has to react to it.",
-      why: "This project joins my two worlds: the ecology I studied and taught, and the object-oriented design I was learning in Java. I wanted to see whether I could model a living system with classes that each have one clear job, and learn JavaFX along the way. I started with the fire and I'm building it one version at a time, with the animals next.",
+      summary: "A small living world in Java and JavaFX: rabbits graze, foxes hunt them, and wildfires sweep through the forests with the wind.",
+      text: "Click on the map to start a fire and watch the animals run from it. Nobody controls them: the number of rabbits and foxes rises and falls because of a few simple rules, and the forest slowly grows back after each fire.",
+      why: "This project joins my two worlds: the ecology I studied and taught, and the object-oriented design I was learning in Java. I wanted to see whether I could model a living system with classes that each have one clear job, and learn JavaFX along the way. I started with the fire and I'm building it one version at a time. It's now at version 0.7, with eagles next.",
       points: [
-        "Fire spreads cell by cell and burns down in stages: strong, medium, weak, burned",
-        "Wind makes fire more likely to spread in its direction and less likely against it",
-        "Randomly generated terrain, with obstacles that fire can't cross",
-        "JavaFX interface: click a cell, or press F, to start a fire",
-        "Planned: rabbits, wolves and eagles that move, hunt, flee and reproduce",
+        "Fire spreads cell by cell and follows the wind; trees burn longer than grass, and rocks stop it",
+        "Rabbits eat grass, hide among the trees, have babies and run from foxes and fire",
+        "Foxes hunt when they are hungry, so each species depends on the other",
+        "Animated JavaFX window with controls for fire, wind, speed and new worlds",
+        "JUnit tests that run automatically on GitHub after every push",
+        "Planned: eagles, changing weather, statistics, and saving a world",
       ],
-      tags: ["Java", "JavaFX", "OOP", "Simulation"],
+      tags: ["Java", "JavaFX", "JUnit", "OOP", "Simulation"],
       repo: "2D-ecosystem-wildfire-simulation",
       demo: "",
+      download: "https://github.com/RuiPatinha/2D-ecosystem-wildfire-simulation/releases/latest/download/EcosystemWildfireSimulator-windows.zip",
       image: "img/projects/wildfire.webp",
-      imageAlt: "Two fires spreading across a green grid, leaving burned cells behind them",
+      imageAlt: "Rabbits and foxes among green forests while two wildfires leave burned trees behind",
       badge: "In progress",
     },
     {
