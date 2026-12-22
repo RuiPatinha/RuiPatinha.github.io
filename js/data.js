@@ -172,7 +172,8 @@ const PROFILE = {
         "Fire spreads cell by cell and follows the wind; trees burn longer than grass, and rocks stop it",
         "Rabbits eat grass, hide among the trees, have babies and run from foxes and fire",
         "Foxes hunt when they are hungry, so each species depends on the other",
-        "Animated JavaFX window with controls for fire, wind, speed and new worlds",
+        "A live graph shows how the foxes follow the rabbits with a delay",
+        "A settings menu to choose the wind and the number of animals, or start with random ones",
         "JUnit tests that run automatically on GitHub after every push",
         "Planned: eagles, changing weather, statistics, and saving a world",
       ],
@@ -181,7 +182,7 @@ const PROFILE = {
       demo: "",
       download: "https://github.com/RuiPatinha/2D-ecosystem-wildfire-simulation/releases/latest/download/EcosystemWildfireSimulator-windows.zip",
       image: "img/projects/wildfire.webp",
-      imageAlt: "Rabbits and foxes among green forests while two wildfires leave burned trees behind",
+      imageAlt: "A wildfire burning through a forest with rabbits and foxes, and a live graph of both populations",
       badge: "In progress",
     },
     {
